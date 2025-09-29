@@ -1,0 +1,36 @@
+{
+  "name": "task-management-api-load-tests",
+  "version": "1.0.0",
+  "description": "Load testing suite for Task Management API using k6",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode=production",
+    "build:dev": "webpack --mode=development",
+    "test:auth": "npm run build && k6 run dist/auth.js",
+    "test:projects": "npm run build && k6 run dist/projects.js",
+    "test:tasks": "npm run build && k6 run dist/tasks.js",
+    "test:websockets": "npm run build && k6 run dist/websockets.js",
+    "test:mixed": "npm run build && k6 run dist/mixed-workload.js",
+    "test:all": "npm run build && npm run test:auth && npm run test:projects && npm run test:tasks && npm run test:websockets && npm run test:mixed",
+    "clean": "rm -rf dist/",
+    "lint": "eslint src/**/*.ts --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/k6": "^0.48.0",
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-prettier": "^5.2.2",
+    "glob": "^10.3.10",
+    "prettier": "^3.4.2",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.7.3",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

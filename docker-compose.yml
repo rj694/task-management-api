@@ -1,0 +1,124 @@
+version: '3.8'
+
+# Port mapping strategy:
+# - PostgreSQL: 5434 (main), 5433 (test) - avoids conflicts with system PostgreSQL on 5432
+# - Redis: 6380 - avoids conflicts with system Redis on 6379  
+# - RedisInsight: 8081 - Redis GUI for development
+# - All port mappings match environment variables in .env file
+
+# ARM64 Compatibility Notes:
+# - ARM64 platforms (Apple M1/M2, ARM servers) require explicit platform specification
+# - RedisInsight (official Redis GUI) has better ARM64 support than redis-commander
+# - Health checks ensure proper startup order and dependency management
+# - If experiencing "exec format error", verify platform architecture compatibility
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: taskapi_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: taskdb
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - '5434:5432'  # Maps to host port 5434 to match .env configuration
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql
+    networks:
+      - taskapi_network
+
+  # PostgreSQL Database for Testing
+  postgres_test:
+    image: postgres:15-alpine
+    container_name: taskapi_postgres_test
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: taskdb_test
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - '5433:5432'  # Test database on separate port for isolation
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+    networks:
+      - taskapi_network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: taskapi_redis
+    restart: unless-stopped
+    ports:
+      - '6380:6379'  # Maps to host port 6380 to match .env configuration
+    volumes:
+      - redis_data:/data
+    networks:
+      - taskapi_network
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Redis Commander (Optional - for Redis GUI)
+  # ARM64 compatible configuration with proper health checks and startup dependencies
+  redis_commander:
+    image: redislabs/redisinsight:latest  # RedisInsight - official Redis GUI with ARM64 support
+    container_name: taskapi_redis_commander
+    platform: linux/arm64  # Explicit ARM64 platform specification for compatibility
+    restart: unless-stopped
+    environment:
+      - RIPORT=8081  # RedisInsight port configuration
+    ports:
+      - '8081:8081'
+    volumes:
+      - redis_insight_data:/db  # Persistent storage for RedisInsight configuration
+    networks:
+      - taskapi_network
+    depends_on:
+      redis:
+        condition: service_healthy  # Wait for Redis to be healthy before starting
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8081"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s  # Allow more time for initial startup
+
+  # pgAdmin (Optional - for PostgreSQL GUI)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: taskapi_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@localhost.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - '8080:80'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - taskapi_network
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
+    driver: local
+  postgres_test_data:
+    driver: local
+  redis_data:
+    driver: local
+  redis_insight_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  taskapi_network:
+    driver: bridge

@@ -1,0 +1,22 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "outDir": "../dist/scripts",
+    "baseUrl": "../",
+    "paths": {
+      "@modules/*": ["src/modules/*"],
+      "@common": ["src/common/index"],
+      "@common/*": ["src/common/*"],
+      "@config": ["src/config/index"],
+      "@config/*": ["src/config/*"],
+      "@database": ["src/database/index"],
+      "@database/*": ["src/database/*"],
+      "@test/*": ["src/test/*"]
+    }
+  },
+  "include": ["./**/*", "../src/**/*"],
+  "exclude": ["**/*.spec.ts", "**/*.test.ts"]
+}

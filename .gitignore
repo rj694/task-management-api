@@ -1,0 +1,172 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Build outputs
+dist/
+build/
+.next/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs/
+*.log
+lerna-debug.log*
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary folders
+tmp/
+temp/
+
+# Test result files in root (should be in docs/api/test-results/)
+/API_TEST_*.md
+/api-test-*.md
+/test-*.json
+
+# Testing
+/coverage
+
+# Docker
+.docker/
+
+# Local development
+.env.local
+
+# User uploads and data files
+uploads/
+login_response.json
+*_response.json
+
+# Large binary files and archives
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Load testing tools
+k6-*/
+k6.exe
+k6
+
+# Security and secrets (additional patterns)
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*credential*
+*password*
+
+# Database dumps
+*.sql
+*.dump
+# Exception: Allow Docker initialization script
+!docker/init-test-db.sql
+
+# Additional IDE files
+*.sublime-*
+.history/
+
+# OS generated files
+Desktop.ini
+ehthumbs.db
+
+# Source maps
+*.map
+*.js.map
+*.d.ts.map
+
+# Additional package managers
+pnpm-lock.yaml
+bun.lockb
+yarn.lock
+
+# Build and cache directories
+.turbo/
+.parcel-cache/
+.cache/
+.rollup.cache/
+.next/
+.nuxt/
+.vuepress/dist/
+.serverless/
+.fusebox/
+.dynamodb/
+
+# Jest
+__snapshots__/
+*.snap
+
+# Backup files
+*.bak
+*.orig
+*~
+*.swp.bak
+
+# Additional IDE files
+.nova/
+*.code-workspace
+.fleet/
+
+# Testing artifacts
+test-results/
+playwright-report/
+playwright/.cache/
+*.har
+
+# Performance test results
+performance-*.json
+load-test-*.json
+benchmark-*.json
+
+# Health check files
+health-check.json
+.health
+
+# Temporary SQL files
+*.tmp.sql
+
+# Storybook
+storybook-static/
+*.story.js.snap
+
+# Debugging
+*.heap
+*.cpuprofile
+*.heapsnapshot
+
+# Claude-specific files (DO NOT COMMIT)
+.claude/
+CLAUDE.md
+claude.json
+.claude*

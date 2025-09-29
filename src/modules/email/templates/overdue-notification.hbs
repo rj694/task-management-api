@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overdue Tasks Notification</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #991b1b;
+            margin: 0;
+            font-size: 24px;
+        }
+        .alert-box {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .alert-text {
+            color: #991b1b;
+            font-weight: 500;
+        }
+        .task-list {
+            margin: 20px 0;
+        }
+        .task-item {
+            background-color: #f8fafc;
+            border-left: 4px solid #dc2626;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .task-title {
+            font-weight: bold;
+            color: #1e293b;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .task-meta {
+            color: #64748b;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .overdue-badge {
+            display: inline-block;
+            background-color: #dc2626;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .task-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .task-link:hover {
+            text-decoration: underline;
+        }
+        .summary-stats {
+            background-color: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #d97706;
+        }
+        .button {
+            display: inline-block;
+            background-color: #dc2626;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        .button:hover {
+            background-color: #b91c1c;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>⚠️ Overdue Tasks Alert</h1>
+        </div>
+        
+        <p>Hi {{userName}},</p>
+        
+        <div class="alert-box">
+            <p class="alert-text">
+                You have <strong>{{tasks.length}}</strong> overdue {{pluralize tasks.length "task" "tasks"}} that {{#if (eq tasks.length 1)}}requires{{else}}require{{/if}} your immediate attention.
+            </p>
+        </div>
+        
+        <div class="summary-stats">
+            <div class="stat-number">{{tasks.length}}</div>
+            <div>Overdue {{pluralize tasks.length "Task" "Tasks"}}</div>
+        </div>
+        
+        <h2 style="color: #1e293b; font-size: 18px; margin-top: 30px;">Overdue Tasks:</h2>
+        
+        <div class="task-list">
+            {{#each tasks}}
+            <div class="task-item">
+                <div class="task-title">
+                    {{title}}
+                    <span class="overdue-badge">{{daysOverdue}} {{pluralize daysOverdue "day" "days"}} overdue</span>
+                </div>
+                <div class="task-meta">
+                    <strong>Project:</strong> {{projectName}}
+                </div>
+                <div class="task-meta">
+                    <strong>Original Due Date:</strong> {{formatDate dueDate}}
+                </div>
+                <div style="margin-top: 10px;">
+                    <a href="{{url}}" class="task-link">→ View and Complete Task</a>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        
+        <p style="margin-top: 30px;">
+            Please review these overdue tasks and take action as soon as possible. 
+            Consider updating due dates or reassigning tasks if needed.
+        </p>
+        
+        <div style="text-align: center;">
+            <a href="{{appUrl}}/tasks?filter=overdue" class="button">View All Overdue Tasks</a>
+        </div>
+        
+        <div class="footer">
+            <p>This notification is sent to help you stay on top of your tasks.</p>
+            <p>To update your notification preferences, please visit your account settings.</p>
+        </div>
+    </div>
+</body>
+</html>

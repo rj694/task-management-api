@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Invitation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3b82f6;
+        }
+        .invitation-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            color: #1e40af;
+            margin: 0;
+            font-size: 24px;
+        }
+        .inviter-info {
+            background-color: #eff6ff;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .inviter-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+        .project-card {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .project-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        .project-description {
+            color: #64748b;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+        .role-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+        .role-badge.ADMIN {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        .role-badge.MEMBER {
+            background-color: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+        .role-badge.VIEWER {
+            background-color: #e5e7eb;
+            color: #374151;
+            border: 1px solid #9ca3af;
+        }
+        .expiry-notice {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .expiry-text {
+            color: #991b1b;
+            font-weight: 500;
+        }
+        .button-container {
+            text-align: center;
+            margin: 35px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 16px;
+            margin: 5px;
+        }
+        .button.primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .button.primary:hover {
+            background-color: #2563eb;
+        }
+        .button.secondary {
+            background-color: white;
+            color: #64748b;
+            border: 2px solid #e5e7eb;
+        }
+        .button.secondary:hover {
+            background-color: #f8fafc;
+        }
+        .permissions-section {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 6px;
+        }
+        .permissions-title {
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        .permission-list {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .permission-list li {
+            color: #64748b;
+            margin: 5px 0;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <div class="invitation-icon">🎉</div>
+            <h1>You're Invited to Join a Project!</h1>
+        </div>
+        
+        <p>Hi {{inviteeName}},</p>
+        
+        <div class="inviter-info">
+            <span class="inviter-name">{{inviterName}}</span>
+            <p style="margin: 5px 0;">has invited you to collaborate on a project</p>
+        </div>
+        
+        <div class="project-card">
+            <div class="project-name">{{projectName}}</div>
+            {{#if projectDescription}}
+            <div class="project-description">
+                {{projectDescription}}
+            </div>
+            {{/if}}
+            <div>
+                <span style="color: #64748b;">Your role:</span>
+                <span class="role-badge {{role}}">{{role}}</span>
+            </div>
+        </div>
+        
+        <div class="permissions-section">
+            <div class="permissions-title">As a {{role}}, you will be able to:</div>
+            <ul class="permission-list">
+                {{#if (eq role "ADMIN")}}
+                <li>Manage project settings and members</li>
+                <li>Create, edit, and delete all tasks</li>
+                <li>Assign tasks to team members</li>
+                <li>View all project analytics and reports</li>
+                {{else if (eq role "MEMBER")}}
+                <li>Create and manage tasks</li>
+                <li>Collaborate with other team members</li>
+                <li>Comment on tasks and updates</li>
+                <li>View project progress and reports</li>
+                {{else}}
+                <li>View project tasks and progress</li>
+                <li>Comment on tasks</li>
+                <li>Follow project updates</li>
+                {{/if}}
+            </ul>
+        </div>
+        
+        <div class="expiry-notice">
+            <p class="expiry-text">
+                ⏰ This invitation expires on {{formatDate expiresAt}}
+            </p>
+        </div>
+        
+        <div class="button-container">
+            <a href="{{invitationUrl}}" class="button primary">Accept Invitation</a>
+            <a href="{{invitationUrl}}?action=decline" class="button secondary">Decline</a>
+        </div>
+        
+        <p style="text-align: center; color: #64748b; margin-top: 20px;">
+            By accepting this invitation, you'll gain immediate access to the project and can start collaborating with the team.
+        </p>
+        
+        <div class="footer">
+            <p>This invitation was sent from Task Management System.</p>
+            <p>If you believe this email was sent in error, please ignore it or contact support.</p>
+            <p style="margin-top: 15px; font-size: 12px; color: #9ca3af;">
+                Invitation ID: {{invitationId}}
+            </p>
+        </div>
+    </div>
+</body>
+</html>

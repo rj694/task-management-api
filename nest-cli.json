@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "assets": ["**/*.hbs", "**/*.json"],
+    "watchAssets": true,
+    "paths": {
+      "@modules/*": ["modules/*"],
+      "@common/*": ["common/*"],
+      "@config/*": ["config/*"],
+      "@database": ["database/index"],
+      "@database/*": ["database/*"],
+      "@test/*": ["test/*"]
+    }
+  }
+}

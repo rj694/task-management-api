@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Summary</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #1e40af;
+            margin: 0;
+            font-size: 24px;
+        }
+        h2 {
+            color: #1e293b;
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .date-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-card {
+            background-color: #f8fafc;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+        .stat-card.completed {
+            background-color: #f0fdf4;
+            border-color: #86efac;
+        }
+        .stat-card.completed .stat-number {
+            color: #16a34a;
+        }
+        .stat-card.created {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+        }
+        .stat-card.created .stat-number {
+            color: #2563eb;
+        }
+        .stat-card.overdue {
+            background-color: #fef2f2;
+            border-color: #fecaca;
+        }
+        .stat-card.overdue .stat-number {
+            color: #dc2626;
+        }
+        .stat-card.upcoming {
+            background-color: #fefce8;
+            border-color: #fde047;
+        }
+        .stat-card.upcoming .stat-number {
+            color: #ca8a04;
+        }
+        .task-list {
+            margin: 15px 0;
+        }
+        .task-item {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background-color: #f8fafc;
+            border-radius: 4px;
+            border-left: 3px solid #3b82f6;
+        }
+        .task-item.completed {
+            border-left-color: #10b981;
+            background-color: #f0fdf4;
+        }
+        .task-item.overdue {
+            border-left-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .task-title {
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+        .task-meta {
+            color: #64748b;
+            font-size: 13px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-style: italic;
+        }
+        .cta-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 6px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 10px 5px;
+            font-weight: 500;
+        }
+        .button:hover {
+            background-color: #2563eb;
+        }
+        .button.secondary {
+            background-color: #64748b;
+        }
+        .button.secondary:hover {
+            background-color: #475569;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>📊 Daily Task Summary</h1>
+        </div>
+        
+        <p>Hi {{userName}},</p>
+        
+        <div class="date-banner">
+            {{formatDate date}}
+        </div>
+        
+        <p>Here's your daily overview of task activity and upcoming priorities:</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card completed">
+                <div class="stat-number">{{stats.tasksCompleted}}</div>
+                <div class="stat-label">Tasks Completed</div>
+            </div>
+            <div class="stat-card created">
+                <div class="stat-number">{{stats.tasksCreated}}</div>
+                <div class="stat-label">Tasks Created</div>
+            </div>
+            <div class="stat-card overdue">
+                <div class="stat-number">{{stats.tasksOverdue}}</div>
+                <div class="stat-label">Tasks Overdue</div>
+            </div>
+            <div class="stat-card upcoming">
+                <div class="stat-number">{{stats.upcomingTasks}}</div>
+                <div class="stat-label">Upcoming Tasks</div>
+            </div>
+        </div>
+        
+        {{#if completedTasks.length}}
+        <h2>✅ Completed Today</h2>
+        <div class="task-list">
+            {{#each completedTasks}}
+            <div class="task-item completed">
+                <div class="task-title">{{title}}</div>
+                <div class="task-meta">{{projectName}}</div>
+            </div>
+            {{/each}}
+        </div>
+        {{/if}}
+        
+        {{#if upcomingTasks.length}}
+        <h2>📅 Upcoming Tasks</h2>
+        <div class="task-list">
+            {{#each upcomingTasks}}
+            <div class="task-item">
+                <div class="task-title">{{title}}</div>
+                <div class="task-meta">{{projectName}} • Due: {{formatDate dueDate}}</div>
+            </div>
+            {{/each}}
+        </div>
+        {{else}}
+        {{#unless overdueTasks.length}}
+        <div class="empty-state">
+            <p>No upcoming tasks at the moment. Great job staying on top of things!</p>
+        </div>
+        {{/unless}}
+        {{/if}}
+        
+        {{#if overdueTasks.length}}
+        <h2>⚠️ Overdue Tasks</h2>
+        <div class="task-list">
+            {{#each overdueTasks}}
+            <div class="task-item overdue">
+                <div class="task-title">{{title}}</div>
+                <div class="task-meta">
+                    {{projectName}} • {{daysOverdue}} {{pluralize daysOverdue "day" "days"}} overdue
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{/if}}
+        
+        <div class="cta-section">
+            <p><strong>Ready to tackle your day?</strong></p>
+            <a href="{{appUrl}}/dashboard" class="button">View Dashboard</a>
+            <a href="{{appUrl}}/tasks" class="button secondary">Manage Tasks</a>
+        </div>
+        
+        <div class="footer">
+            <p>This is your daily task summary from Task Management System.</p>
+            <p>You're receiving this because daily summaries are enabled in your notification settings.</p>
+            <p><a href="{{appUrl}}/settings/notifications" style="color: #3b82f6;">Update notification preferences</a></p>
+        </div>
+    </div>
+</body>
+</html>
